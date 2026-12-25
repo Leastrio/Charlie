@@ -17,7 +17,7 @@ defmodule Charlie.Application do
         :guild_members
       ],
       wrapped_token: fn -> System.get_env("BOT_TOKEN") end,
-      num_shards: :auto
+      shards: :auto
     }
 
     children = [
@@ -26,7 +26,8 @@ defmodule Charlie.Application do
       Charlie.Cache,
       {Nostrum.Bot, bot_options},
       Charlie.StatusRotator,
-      Charlie.Birthday
+      Charlie.Birthday,
+      {Bandit, plug: Charlie.Health, port: 8082, ip: {127, 0, 0, 1}}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html

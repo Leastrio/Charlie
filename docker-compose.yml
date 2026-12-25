@@ -5,6 +5,9 @@ services:
       - database
     restart: always
     network_mode: "host"
+    environment:
+      - "BOT_TOKEN=${BOT_TOKEN}"
+      - "LASTFM_API_KEY=${LASTFM_API_KEY}"
   database:
     image: postgres
     restart: always

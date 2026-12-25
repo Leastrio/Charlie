@@ -1,13 +1,13 @@
-FROM elixir:1.18 as builder
+FROM elixir:1.18.6-otp-27 AS builder
 
 ENV MIX_ENV="prod"
 
 WORKDIR /app
 RUN mix local.hex --force && mix local.rebar --force
+
 COPY mix.exs mix.lock ./
 RUN mix deps.get --only $MIX_ENV
 
-RUN mkdir config
 COPY config config
 RUN mix deps.compile
 
@@ -17,11 +17,10 @@ COPY .git .git
 
 RUN mix release
 
-FROM elixir:1.18
+FROM elixir:1.18.6-otp-27
 
 WORKDIR /app
 
 COPY --from=builder /app/_build/prod/rel/charlie ./
 
-CMD ["sh", "-c", "/app/bin/charlie start"]
-
+CMD ["/app/bin/charlie", "start"]
